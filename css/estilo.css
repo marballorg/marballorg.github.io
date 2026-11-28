@@ -54,6 +54,8 @@ a { color: var(--oro); }
 .logo { font-family: var(--pixel); font-size: clamp(18px, 4vw, 34px); letter-spacing: 1px; }
 .logo span:first-child { color: var(--oro); text-shadow: 0 3px 0 #b0500a, 0 6px 0 #000; }
 .logo span:last-child { color: var(--rosa); text-shadow: 0 3px 0 #8a1a4a, 0 6px 0 #000; }
+.ajustes { display: flex; gap: 8px; }
+
 /* menú a la derecha de MARBALL */
 .menu { display: flex; gap: 8px; margin-right: auto; margin-left: 12px; flex-wrap: wrap; }
 .menu ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }

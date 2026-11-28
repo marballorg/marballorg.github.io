@@ -100,51 +100,83 @@ const SPR_DIEGO = makeCharacter({
 });
 
 // -------------------------------------------------------------
-// FICHAS. Los atributos van de 0 a 10.
+// FICHAS, en español (es) e inglés (en). Los atributos van de 0 a 10.
 // -------------------------------------------------------------
+const ORDEN = { es: 'Orden', en: 'Tidiness' };
+const VIDEOJUEGOS = { es: 'Videojuegos', en: 'Video games' };
+
 const FAMILIA = [
   {
     id: 'cristina', nombre: 'Cristina', sprite: SPR_CRISTINA, color: '#ff5a6e',
-    clase: 'Ingeniera química · Rockera',
-    texto: 'Ingeniera química y rockera de chupa de cuero, fan del rock de los 60: la música la acompaña ' +
-      'a todas partes. Vive rodeada de chicos y es la que pone orden en casa. ' +
-      '¡Sin ella esto sería un caos!',
-    atributos: [['Música', 10], ['Rock de los 60', 10], ['Orden', 10], ['Paciencia', 9]],
-    especial: ['¡Música, maestro!', 'Pone un disco de rock de los 60 a todo volumen y hasta Diego se pone a bailar.'],
+    clase: { es: 'Ingeniera química · Rockera', en: 'Chemical engineer · Rocker' },
+    texto: {
+      es: 'Ingeniera química y rockera de chupa de cuero, fan del rock de los 60: la música la acompaña ' +
+        'a todas partes. Vive rodeada de chicos y es la que pone orden en casa. ' +
+        '¡Sin ella esto sería un caos!',
+      en: 'Chemical engineer and leather-jacket rocker, a big fan of 60s rock: music goes everywhere ' +
+        'with her. Surrounded by boys, she is the one who keeps the house in order. ' +
+        'Without her it would be total chaos!',
+    },
+    atributos: [[{ es: 'Música', en: 'Music' }, 10], [{ es: 'Rock de los 60', en: '60s rock' }, 10], [ORDEN, 10], [{ es: 'Paciencia', en: 'Patience' }, 9]],
+    especial: [{ es: '¡Música, maestro!', en: 'Hit it!' },
+      { es: 'Pone un disco de rock de los 60 a todo volumen y hasta Diego se pone a bailar.',
+        en: 'Puts on a 60s rock record at full blast and even Diego starts dancing.' }],
   },
   {
     id: 'cleto-papa', nombre: 'Cleto', sprite: SPR_CLETO_PAPA, color: '#3cc8c0',
-    clase: 'Ingeniero informático · Corredor',
-    texto: 'Ingeniero informático. Cuando no está delante del ordenador, está sumando ' +
-      'kilómetros: le encanta correr. Con Lucas y Cleto programa los juegos de la casa.',
-    atributos: [['Correr', 9], ['Programar', 9], ['Orden', 4]],
-    especial: ['Sprint final', 'Acelera a tope en los últimos metros de la carrera.'],
+    clase: { es: 'Ingeniero informático · Corredor', en: 'Software engineer · Runner' },
+    texto: {
+      es: 'Ingeniero informático. Cuando no está delante del ordenador, está sumando ' +
+        'kilómetros: le encanta correr. Con Lucas y Cleto programa los juegos de la casa.',
+      en: 'Software engineer. When he is not at the computer, he is clocking up the miles: ' +
+        'he loves running. Together with Lucas and Cleto he codes the family games.',
+    },
+    atributos: [[{ es: 'Correr', en: 'Running' }, 9], [{ es: 'Programar', en: 'Coding' }, 9], [ORDEN, 4]],
+    especial: [{ es: 'Sprint final', en: 'Final sprint' },
+      { es: 'Acelera a tope en los últimos metros de la carrera.', en: 'Goes full speed in the last metres of the race.' }],
   },
   {
     id: 'lucas', nombre: 'Lucas', sprite: SPR_LUCAS, color: '#4a8cff',
-    clase: 'Hermano mayor · Jugón',
-    texto: 'El mayor de los tres. Le encantan los videojuegos… tanto que tiene uno propio: ' +
-      'Lucas Bros., que hemos hecho juntos y del que es el protagonista.',
-    atributos: [['Videojuegos', 10], ['Ideas', 9], ['Orden', 3]],
-    especial: ['Boomerang', 'Lo lanza y siempre vuelve. Que se lo pregunten a los profes de Lucas Bros.'],
-    enlace: ['▶ Jugar a Lucas Bros.', '/lucas-bros/'],
+    clase: { es: 'Hermano mayor · Jugón', en: 'Big brother · Gamer' },
+    texto: {
+      es: 'El mayor de los tres. Le encantan los videojuegos… tanto que tiene uno propio: ' +
+        'Lucas Bros., que hemos hecho juntos y del que es el protagonista.',
+      en: 'The oldest of the three. He loves video games… so much that he has his own: ' +
+        'Lucas Bros., which we made together and where he is the hero.',
+    },
+    atributos: [[VIDEOJUEGOS, 10], [{ es: 'Ideas', en: 'Ideas' }, 9], [ORDEN, 3]],
+    especial: [{ es: 'Boomerang', en: 'Boomerang' },
+      { es: 'Lo lanza y siempre vuelve. Que se lo pregunten a los profes de Lucas Bros.',
+        en: 'He throws it and it always comes back. Just ask the teachers in Lucas Bros.' }],
   },
   {
     id: 'cleto', nombre: 'Cleto', sprite: SPR_CLETO, color: '#48c858',
-    clase: 'Hermano mediano · Jugón',
-    texto: 'El mediano. Gran jugón de videojuegos y el otro protagonista de Lucas Bros., ' +
-      'donde salta con su camiseta verde y su pelo de pincho.',
-    atributos: [['Videojuegos', 10], ['Saltos', 9], ['Orden', 3]],
-    especial: ['Combo de pisotones', 'Cada enemigo pisado sin tocar el suelo vale el doble.'],
-    enlace: ['▶ Jugar a Lucas Bros.', '/lucas-bros/'],
+    clase: { es: 'Hermano mediano · Jugón', en: 'Middle brother · Gamer' },
+    texto: {
+      es: 'El mediano. Gran jugón de videojuegos y el otro protagonista de Lucas Bros., ' +
+        'donde salta con su camiseta verde y su pelo de pincho.',
+      en: 'The middle one. A huge video game fan and the other hero of Lucas Bros., ' +
+        'where he jumps around in his green T-shirt and spiky hair.',
+    },
+    atributos: [[VIDEOJUEGOS, 10], [{ es: 'Saltos', en: 'Jumping' }, 9], [ORDEN, 3]],
+    especial: [{ es: 'Combo de pisotones', en: 'Stomp combo' },
+      { es: 'Cada enemigo pisado sin tocar el suelo vale el doble.',
+        en: 'Every enemy stomped without touching the ground is worth double.' }],
   },
   {
     id: 'diego', nombre: 'Diego', sprite: SPR_DIEGO, color: '#ffc840',
-    clase: 'Hermano pequeño · Sombra de sus hermanos',
-    texto: 'El pequeño de la casa. Lo que más le gusta del mundo es estar con sus hermanos: ' +
-      'a donde van ellos, va él.',
-    atributos: [['Energía', 10], ['Achuchones', 10], ['Seguir a sus hermanos', 10]],
-    especial: ['¡Yo también!', 'Se apunta a cualquier plan de sus hermanos en menos de un segundo.'],
+    clase: { es: 'Hermano pequeño · Sombra de sus hermanos', en: 'Little brother · His brothers\' shadow' },
+    texto: {
+      es: 'El pequeño de la casa. Lo que más le gusta del mundo es estar con sus hermanos: ' +
+        'a donde van ellos, va él.',
+      en: 'The youngest. What he loves most in the world is being with his brothers: ' +
+        'wherever they go, he goes.',
+    },
+    atributos: [[{ es: 'Energía', en: 'Energy' }, 10], [{ es: 'Achuchones', en: 'Hugs' }, 10],
+      [{ es: 'Seguir a sus hermanos', en: 'Tagging along' }, 10]],
+    especial: [{ es: '¡Yo también!', en: 'Me too!' },
+      { es: 'Se apunta a cualquier plan de sus hermanos en menos de un segundo.',
+        en: 'Joins any of his brothers\' plans in less than a second.' }],
   },
 ];
 
@@ -154,9 +186,7 @@ const FAMILIA = [
 const PROYECTOS = [
   {
     titulo: 'Lucas Bros.',
-    resumen: 'Plataformas 16 bits · 2 juegos',
-    texto: 'Plataformas de 16 bits hecho con Lucas y Cleto. Dos juegos: «La aventura del cole» y «Los profes contraatacan».',
-    imagen: 'img/lucas-bros.png',
+    resumen: { es: 'Plataformas 16 bits · 2 juegos', en: '16-bit platformer · 2 games (in Spanish)' },
     url: '/lucas-bros/',
   },
 ];

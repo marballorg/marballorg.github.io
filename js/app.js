@@ -26,8 +26,8 @@
   }
   const btnSonido = $('#sonido');
   function pintarSonido() {
-    btnSonido.textContent = sonido ? '♪ SÍ' : '♪ NO';
-    btnSonido.setAttribute('aria-label', sonido ? 'Sonido activado' : 'Sonido desactivado');
+    btnSonido.textContent = Idioma.ui(sonido ? 'sonidoSi' : 'sonidoNo');
+    btnSonido.setAttribute('aria-label', Idioma.ui(sonido ? 'sonidoOn' : 'sonidoOff'));
     btnSonido.setAttribute('aria-pressed', sonido);
   }
   btnSonido.addEventListener('click', () => {
@@ -43,7 +43,6 @@
   const botones = FAMILIA.map((f, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', `${f.nombre}: ${f.clase}`);
     b.addEventListener('click', () => Escenario.elegir(i));
     grupo.appendChild(b);
     return b;
@@ -51,23 +50,24 @@
 
   // ---------- ficha ----------
   let escribiendo = null;
-  function mostrar(i) {
+  function mostrar(i, conSonido = true) {
+    const t = Idioma.t;
     const f = FAMILIA[i];
     history.replaceState(null, '', '#' + f.id);
     botones.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
     const ficha = $('#ficha');
     ficha.style.setProperty('--c', f.color);
     $('#ficha-nombre').textContent = f.nombre;
-    $('#ficha-clase').textContent = f.clase;
+    $('#ficha-clase').textContent = t(f.clase);
     dibujarRetrato($('#retrato'), f.sprite);
 
     const at = $('#ficha-atributos');
     at.innerHTML = '';
     for (const [nom, val] of f.atributos.slice(0, 3)) {
       const li = document.createElement('li');
-      const n = document.createElement('span'); n.className = 'at-nom'; n.textContent = nom;
+      const n = document.createElement('span'); n.className = 'at-nom'; n.textContent = t(nom);
       const barra = document.createElement('span'); barra.className = 'barra';
-      barra.setAttribute('role', 'img'); barra.setAttribute('aria-label', `${val} de 10`);
+      barra.setAttribute('role', 'img'); barra.setAttribute('aria-label', Idioma.ui('deDiez')(val));
       for (let k = 0; k < 10; k++) {
         const s = document.createElement('i');
         if (k < val) s.className = 'lleno';
@@ -80,16 +80,17 @@
     // texto a máquina, como en los RPG
     const p = $('#ficha-texto');
     clearInterval(escribiendo);
-    p.setAttribute('aria-label', f.texto);
-    if (quieto) { p.textContent = f.texto; return; }
+    const texto = t(f.texto);
+    p.setAttribute('aria-label', texto);
+    if (quieto) { p.textContent = texto; return; }
     let n = 0;
     p.textContent = '';
     escribiendo = setInterval(() => {
       n += 2;
-      p.textContent = f.texto.slice(0, n);
-      if (n >= f.texto.length) clearInterval(escribiendo);
+      p.textContent = texto.slice(0, n);
+      if (n >= texto.length) clearInterval(escribiendo);
     }, 18);
-    blip([523, 784]);
+    if (conSonido) blip([523, 784]);
   }
 
   // ---------- teclado ----------
@@ -103,15 +104,43 @@
 
   // ---------- proyectos en el menú de arriba ----------
   const menu = $('#menu-proyectos');
-  PROYECTOS.forEach((p) => {
+  const enlacesProyectos = PROYECTOS.map((p) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = p.url;
-    a.title = p.resumen;
     a.textContent = '▶ ' + p.titulo;
     li.appendChild(a);
     menu.appendChild(li);
+    return a;
   });
+
+  // ---------- idioma ----------
+  const btnIdioma = $('#idioma');
+  function aplicarIdioma() {
+    const ui = Idioma.ui, t = Idioma.t, lang = Idioma.actual;
+    document.documentElement.lang = lang;
+    document.title = ui('titulo');
+    $('#meta-desc').setAttribute('content', ui('descripcion'));
+    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = ui(el.dataset.t); });
+    document.querySelectorAll('[data-t-aria]').forEach((el) => el.setAttribute('aria-label', ui(el.dataset.tAria)));
+    const c = $('#contacto');
+    c.textContent = ui('contacto');
+    c.href = 'mailto:' + ui('correo');
+    c.title = ui('correo');
+    PROYECTOS.forEach((p, i) => { enlacesProyectos[i].title = t(p.resumen); });
+    FAMILIA.forEach((f, i) => botones[i].setAttribute('aria-label', `${f.nombre}: ${t(f.clase)}`));
+    btnIdioma.textContent = ui('otroIdioma');
+    btnIdioma.lang = lang === 'es' ? 'en' : 'es';
+    btnIdioma.setAttribute('aria-label', ui('otroIdiomaAria'));
+    pintarSonido();
+  }
+  btnIdioma.addEventListener('click', () => {
+    Idioma.cambiar(Idioma.actual === 'es' ? 'en' : 'es');
+    aplicarIdioma();
+    mostrar(Escenario.elegido, false);
+    blip([440, 660]);
+  });
+  aplicarIdioma();
 
   Escenario.iniciar($('#escenario'), $('#paneles'), botones, mostrar);
   // marball.org/#lucas abre directamente la ficha de Lucas

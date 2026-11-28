@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#3aa4f0">
   <title>Marball — La familia Martín Ballester</title>
-  <meta name="description" content="La web de la familia Martín Ballester: elige personaje y descubre nuestros proyectos.">
+  <meta id="meta-desc" name="description" content="La web de la familia Martín Ballester: elige personaje y descubre nuestros proyectos.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/logo-512.png">
   <meta property="og:image" content="https://marball.org/img/logo-512.png">
@@ -21,20 +21,23 @@
     <h1 class="marca">
       <img src="img/logo.svg" alt="" width="48" height="48">
       <span class="logo"><span>MAR</span><span>BALL</span></span>
-      <span class="visual-oculto">— La familia Martín Ballester</span>
+      <span class="visual-oculto" data-t="familia">— La familia Martín Ballester</span>
     </h1>
-    <nav class="menu" aria-label="Menú">
+    <nav class="menu" aria-label="Menú" data-t-aria="menu">
       <ul id="menu-proyectos"></ul>
       <ul>
-        <li><a href="mailto:contact@marball.org" title="contact@marball.org">✉ Contacto</a></li>
+        <li><a id="contacto" href="mailto:hola@marball.org" title="hola@marball.org">✉ Contacto</a></li>
         <li><a href="https://github.com/marballorg">GitHub</a></li>
       </ul>
     </nav>
-    <button id="sonido" type="button" class="boton secundario" aria-pressed="false"></button>
+    <div class="ajustes">
+      <button id="idioma" type="button" class="boton secundario" lang=""></button>
+      <button id="sonido" type="button" class="boton secundario" aria-pressed="false"></button>
+    </div>
   </header>
 
   <!-- Botones invisibles colocados encima de cada personaje -->
-  <div id="personajes" role="group" aria-label="Elige personaje"></div>
+  <div id="personajes" role="group" aria-label="Elige personaje" data-t-aria="elige"></div>
 
   <main id="paneles" class="paneles">
     <article id="ficha" class="ventana ficha" aria-live="polite">
@@ -47,7 +50,7 @@
         <ul id="ficha-atributos" class="atributos"></ul>
       </div>
       <p id="ficha-texto" class="texto"></p>
-      <p class="pista"><span class="teclas"><kbd>←</kbd><kbd>→</kbd> o </span>toca a otro personaje</p>
+      <p class="pista"><span class="teclas"><kbd>←</kbd><kbd>→</kbd> <span data-t="pistaTeclas">o </span></span><span data-t="pista">toca a otro personaje</span></p>
     </article>
 
   </main>
@@ -55,6 +58,7 @@
   <script src="js/motor/render.js"></script>
   <script src="js/motor/chargen.js"></script>
   <script src="js/motor/sprites.js"></script>
+  <script src="js/idioma.js"></script>
   <script src="js/familia.js"></script>
   <script src="js/escenario.js"></script>
   <script src="js/app.js"></script>

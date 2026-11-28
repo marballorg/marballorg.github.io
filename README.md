@@ -6,6 +6,14 @@ y el contacto están en el menú de arriba.
 
 Cada ficha tiene su enlace: `marball.org/#lucas`, `#cristina`, `#diego`...
 
+## Idiomas
+
+Español e inglés. Se elige según el idioma del navegador (español, catalán,
+gallego o euskera → español; cualquier otro → inglés) y se puede cambiar con
+el botón ES/EN, que se recuerda. Para forzarlo en un enlace:
+`marball.org/?lang=en`. El contacto es `hola@marball.org` en español y
+`hello@marball.org` en inglés.
+
 Para verla sin internet: abre `index.html` en el navegador (o
 `python3 -m http.server` y entra en http://localhost:8000).
 
@@ -13,7 +21,8 @@ Para verla sin internet: abre `index.html` en el navegador (o
 
 | Quiero cambiar…                         | Archivo |
 |-----------------------------------------|---------|
-| Descripciones, atributos, especiales    | `js/familia.js` (`FAMILIA`) |
+| Descripciones, atributos, especiales    | `js/familia.js` (`FAMILIA`, en `es` y `en`) |
+| Textos de la interfaz y correos         | `js/idioma.js` (`TEXTOS`) |
 | El aspecto de un personaje              | `js/familia.js` (`makeCharacter`, igual que en Lucas Bros.) |
 | Añadir un proyecto al menú              | `js/familia.js` (`PROYECTOS`) |
 | El paisaje del fondo                    | `js/escenario.js` |
