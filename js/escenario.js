@@ -104,7 +104,8 @@ const Escenario = (() => {
     ctx.fillStyle = cielo;
     ctx.fillRect(0, 0, W, sueloY);
     // sol
-    const sx = Math.round(W - 22), sy = Math.round(Math.min(26, sueloY * 0.3));
+    // en vertical (móvil) el sol baja para que no lo tape la barra de arriba
+    const sx = Math.round(W - 22), sy = Math.round(H > W ? sueloY * 0.42 : Math.min(26, sueloY * 0.3));
     ctx.fillStyle = '#fff6b0'; pxDisc(ctx, sx, sy, 7);
     ctx.fillStyle = '#ffe060'; pxDisc(ctx, sx, sy, 5);
     // nubes repartidas por todo el ancho

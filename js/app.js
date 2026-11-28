@@ -4,7 +4,6 @@
 
 (() => {
   const $ = (s) => document.querySelector(s);
-  const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- sonido (apagado hasta que se active) ----------
   let sonido = false, actx = null;
@@ -49,18 +48,12 @@
   });
 
   // ---------- ficha ----------
-  let escribiendo = null;
-  function mostrar(i, conSonido = true) {
+  // Rellena la ficha con los datos de un personaje (sin efectos).
+  function rellenar(f) {
     const t = Idioma.t;
-    const f = FAMILIA[i];
-    history.replaceState(null, '', '#' + f.id);
-    botones.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
-    const ficha = $('#ficha');
-    ficha.style.setProperty('--c', f.color);
+    $('#ficha').style.setProperty('--c', f.color);
     $('#ficha-nombre').textContent = f.nombre;
     $('#ficha-clase').textContent = t(f.clase);
-    dibujarRetrato($('#retrato'), f.sprite);
-
     const at = $('#ficha-atributos');
     at.innerHTML = '';
     for (const [nom, val] of f.atributos.slice(0, 3)) {
@@ -71,27 +64,47 @@
       for (let k = 0; k < 10; k++) {
         const s = document.createElement('i');
         if (k < val) s.className = 'lleno';
-        s.style.animationDelay = `${k * 30}ms`;
         barra.appendChild(s);
       }
       li.append(n, barra);
       at.appendChild(li);
     }
-    // texto a máquina, como en los RPG
-    const p = $('#ficha-texto');
-    clearInterval(escribiendo);
-    const texto = t(f.texto);
-    p.setAttribute('aria-label', texto);
-    if (quieto) { p.textContent = texto; return; }
-    let n = 0;
-    p.textContent = '';
-    escribiendo = setInterval(() => {
-      n += 2;
-      p.textContent = texto.slice(0, n);
-      if (n >= texto.length) clearInterval(escribiendo);
-    }, 18);
+    $('#ficha-texto').textContent = t(f.texto);
+  }
+
+  function mostrar(i, conSonido = true) {
+    const f = FAMILIA[i];
+    history.replaceState(null, '', '#' + f.id);
+    botones.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    rellenar(f);
+    dibujarRetrato($('#retrato'), f.sprite);
     if (conSonido) blip([523, 784]);
   }
+
+  // La ficha mide siempre lo mismo: la altura del personaje con más texto
+  // (en el idioma y el ancho actuales). Así el suelo no sube y baja.
+  const paneles = $('#paneles');
+  function igualarAltura() {
+    paneles.style.height = 'auto';
+    let max = 0;
+    for (const f of FAMILIA) {
+      rellenar(f);
+      max = Math.max(max, paneles.offsetHeight);
+    }
+    paneles.style.height = `${max}px`;
+    rellenar(FAMILIA[Escenario.elegido]);
+  }
+  let esperaResize = null;
+  addEventListener('resize', () => {
+    clearTimeout(esperaResize);
+    esperaResize = setTimeout(igualarAltura, 120);
+  });
+  // las tipografías llegan después: al cargar, se vuelve a medir
+  if (document.fonts) {
+    document.fonts.ready.then(igualarAltura);
+    document.fonts.addEventListener('loadingdone', igualarAltura);
+  }
+  addEventListener('load', igualarAltura);
 
   // ---------- teclado ----------
   document.addEventListener('keydown', (e) => {
@@ -138,6 +151,7 @@
     Idioma.cambiar(Idioma.actual === 'es' ? 'en' : 'es');
     aplicarIdioma();
     mostrar(Escenario.elegido, false);
+    igualarAltura();
     blip([440, 660]);
   });
   aplicarIdioma();
@@ -146,4 +160,5 @@
   // marball.org/#lucas abre directamente la ficha de Lucas
   const inicial = FAMILIA.findIndex((f) => '#' + f.id === location.hash);
   Escenario.elegir(Math.max(0, inicial));
+  igualarAltura();
 })();
