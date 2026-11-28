@@ -117,7 +117,7 @@ const FAMILIA = [
         'with her. Surrounded by boys, she is the one who keeps the house in order. ' +
         'Without her it would be total chaos!',
     },
-    atributos: [[{ es: 'Música', en: 'Music' }, 10], [{ es: 'Rock de los 60', en: '60s rock' }, 10], [ORDEN, 10], [{ es: 'Paciencia', en: 'Patience' }, 9]],
+    atributos: [[{ es: 'Música', en: 'Music' }, 10], [ORDEN, 10], [{ es: 'Paciencia', en: 'Patience' }, 9]],
     especial: [{ es: '¡Música, maestro!', en: 'Hit it!' },
       { es: 'Pone un disco de rock de los 60 a todo volumen y hasta Diego se pone a bailar.',
         en: 'Puts on a 60s rock record at full blast and even Diego starts dancing.' }],
