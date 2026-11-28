@@ -46,8 +46,8 @@ letra(B, 14, 12, 'P', 'p')
 CABEZAS = [
     (0, 1, [".nnn.", "nnnnn", "nsssn", "nesen", "nsssn", "nsssn"]),   # Cristina
     (6, 1, [".hhh.", "hhhhh", "sssss", "LeLeL", "sssss", ".sss."]),   # Cleto (gafas)
-    (12, 2, [".hh.", "hhhh", "sese", "ssss", ".ss."]),                # Lucas
-    (17, 1, ["h.hh", "hhhh", "hsss", "sese", "ssss", ".ss."]),        # Cleto (pelo de punta)
+    (12, 1, [".hh.", "hhhh", "hsss", "sese", "ssss", ".ss."]),        # Lucas (el más alto de los tres)
+    (17, 2, [".hh.", "hhhh", "sese", "ssss", ".ss."]),                # Cleto
     (22, 3, [".hh.", "hhhh", "sese", ".ss."]),                        # Diego
 ]
 for x0, y0, rej in CABEZAS:

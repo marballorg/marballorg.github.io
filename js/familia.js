@@ -60,31 +60,8 @@ const _stripe = (col, at = 0.35) => ({
     for (let x = g.torso.x0; x <= g.torso.x1; x++) { p.set(x, y, col); p.set(x, y + 1, col); }
   },
 });
-const SPR_LUCAS = makeCharacter({ hair: 'h', hairStyle: 'short', shirt: 'b', pants: 'B', shoes: 'r', extra: _stripe('W') });
-// Cleto: pelo de pincho (igual que en Lucas Bros.). Se añaden 4 filas por
-// arriba del sprite para que quepan las puntas.
-const _nuca = (L, { dy: d }) => {
-  const dy = Math.round(d);
-  for (const [x, y] of [[5, 5], [4, 6], [5, 6], [4, 8], [5, 8], [5, 9]]) L.set(x, y + dy, 'h');
-};
-const _puntas = (L, { dy: d }) => {
-  const EXTRA = 4;
-  for (let i = 0; i < EXTRA; i++) L.d.unshift(new Array(L.w).fill('.'));
-  L.h += EXTRA;
-  const base = EXTRA + 2 + Math.round(d);   // fila de arriba del pelo
-  // pelo de pincho: muchas puntas juntas, tiesas, algo inclinadas hacia atrás
-  for (const [cx, alto] of [[8, 3], [11, 5], [14, 6], [17, 6], [20, 5], [22.5, 3]]) {
-    for (let k = 0; k < alto + 1; k++) {
-      const ancho = Math.max(1, Math.round(3.6 * (1 - k / (alto + 1))));
-      const x0 = Math.round(cx - k * 0.35 - ancho / 2);
-      for (let x = x0; x < x0 + ancho; x++) L.set(x, base - k + 1, 'h');
-    }
-  }
-};
-const SPR_CLETO = makeCharacter({
-  hair: 'h', hairStyle: 'short', shirt: 'g', pants: 'B', shoes: 'W', tall: true,
-  extra: { ..._stripe('y', 0.3), face: _nuca, front: _puntas },
-});
+const SPR_LUCAS = makeCharacter({ hair: 'h', hairStyle: 'short', shirt: 'b', pants: 'B', shoes: 'r', tall: true, extra: _stripe('W') });
+const SPR_CLETO = makeCharacter({ hair: 'h', hairStyle: 'short', shirt: 'g', pants: 'B', shoes: 'W', extra: _stripe('y', 0.3) });
 
 // DIEGO — el pequeño, con su peto vaquero.
 const SPR_DIEGO = makeCharacter({
@@ -154,9 +131,9 @@ const FAMILIA = [
     clase: { es: 'Hermano mediano · Jugón', en: 'Middle brother · Gamer' },
     texto: {
       es: 'El mediano. Gran jugón de videojuegos y el otro protagonista de Lucas Bros., ' +
-        'donde salta con su camiseta verde y su pelo de pincho.',
+        'donde salta con su camiseta verde.',
       en: 'The middle one. A huge video game fan and the other hero of Lucas Bros., ' +
-        'where he jumps around in his green T-shirt and spiky hair.',
+        'where he jumps around in his green T-shirt.',
     },
     atributos: [[VIDEOJUEGOS, 10], [{ es: 'Saltos', en: 'Jumping' }, 9], [ORDEN, 3]],
     especial: [{ es: 'Combo de pisotones', en: 'Stomp combo' },
