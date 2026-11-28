@@ -61,9 +61,8 @@ const _stripe = (col, at = 0.35) => ({
   },
 });
 const SPR_LUCAS = makeCharacter({ hair: 'h', hairStyle: 'short', shirt: 'b', pants: 'B', shoes: 'r', extra: _stripe('W') });
-// Cleto: pelo de punta. En el juego ('spiky') las puntas no caben en el
-// sprite y la cabeza queda cuadrada; aquí se le añaden 4 filas por arriba
-// y se dibujan las puntas del pelo de pincho.
+// Cleto: pelo de pincho (igual que en Lucas Bros.). Se añaden 4 filas por
+// arriba del sprite para que quepan las puntas.
 const _nuca = (L, { dy: d }) => {
   const dy = Math.round(d);
   for (const [x, y] of [[5, 5], [4, 6], [5, 6], [4, 8], [5, 8], [5, 9]]) L.set(x, y + dy, 'h');

@@ -275,7 +275,6 @@ function buildCharFrame(spec, g, poseName) {
     const bare = spec.skirt || spec.dress || spec.shorts;
     const bareFrom = spec.shorts ? 0.45 : (spec.skirt || spec.dress) ? 0.25 : 2;
     p.capsule(hx, hipY, fx, fy - g.shoe.ry * 0.6, g.legR, (t) => (bare && t > bareFrom) ? skin : spec.pants);
-    // (corregido respecto a lucas-bros: devolver null aquí borraba la pierna entera)
     if (spec.socks && bare) p.capsule(hx, hipY, fx, fy - g.shoe.ry * 0.6, g.legR, (t) => t > 0.8 ? 'W' : (t > bareFrom ? skin : spec.pants));
     // zapato: punta hacia delante, suela plana
     p.ellipse(fx + g.shoe.rx * 0.35, fy, g.shoe.rx, g.shoe.ry, (x, y) => (y + 0.5 > g.H ? null : shoes));
