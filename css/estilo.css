@@ -1,0 +1,170 @@
+:root {
+  --fondo: #1c1228;
+  --panel: #1e2a6a;
+  --panel2: #121a48;
+  --borde: #e8e8ff;
+  --oro: #ffd860;
+  --rosa: #ff6f91;
+  --texto: #ffffff;
+  --suave: #c8c0e8;
+  --pixel: "Press Start 2P", "Courier New", monospace;
+  --lectura: "Pixelify Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+  --hueco: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: #3aa4f0;
+  color: var(--texto);
+  font-family: var(--lectura);
+  font-size: 17px;
+  line-height: 1.4;
+  /* sin ligaduras: en Pixelify Sans «fi» se ve como «A» */
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0;
+}
+a { color: var(--oro); }
+.visual-oculto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- paisaje a pantalla completa ---------- */
+#escenario {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100dvh;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+/* ---------- barra de arriba ---------- */
+.barra-sup {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: var(--hueco);
+  pointer-events: none;
+}
+.barra-sup > * { pointer-events: auto; }
+.marca { display: flex; align-items: center; gap: 12px; margin: 0; }
+.marca img {
+  width: 48px; height: 48px; image-rendering: pixelated;
+  border: 3px solid #000; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+.logo { font-family: var(--pixel); font-size: clamp(18px, 4vw, 34px); letter-spacing: 1px; }
+.logo span:first-child { color: var(--oro); text-shadow: 0 3px 0 #b0500a, 0 6px 0 #000; }
+.logo span:last-child { color: var(--rosa); text-shadow: 0 3px 0 #8a1a4a, 0 6px 0 #000; }
+/* menú a la derecha de MARBALL */
+.menu { display: flex; gap: 8px; margin-right: auto; margin-left: 12px; flex-wrap: wrap; }
+.menu ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.menu a {
+  display: block;
+  font-family: var(--pixel); font-size: 11px; line-height: 1.2;
+  color: #fff; text-decoration: none;
+  background: rgba(18, 26, 72, 0.88);
+  border: 3px solid #000; box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+  padding: 9px 11px;
+}
+.menu #menu-proyectos a { background: var(--oro); color: #1c1228; }
+.menu a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45); }
+.menu a:focus-visible { outline: 3px dashed #fff; outline-offset: 3px; }
+
+/* ---------- botones invisibles sobre los personajes ---------- */
+#personajes button {
+  position: fixed;
+  background: transparent; border: 0; padding: 0;
+  cursor: pointer;
+}
+#personajes button:focus-visible { outline: 3px dashed #fff; outline-offset: 2px; }
+
+/* ---------- paneles de abajo (siempre visibles, sin scroll) ---------- */
+.paneles {
+  position: fixed;
+  left: 50%; bottom: var(--hueco);
+  transform: translateX(-50%);
+  width: min(860px, calc(100vw - 2 * var(--hueco) - 8px));
+  height: clamp(160px, 24dvh, 200px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.ventana {
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  border: 4px solid var(--borde);
+  box-shadow: 0 0 0 4px #000, inset 0 0 0 3px #4a5ab0;
+  border-radius: 6px;
+  color: var(--texto);
+  padding: 12px 16px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ficha */
+.ficha { display: flex; flex-direction: column; gap: 8px; }
+.ficha-cabeza { display: flex; gap: 12px; align-items: center; }
+.ficha-titulo { min-width: 0; }
+.retrato {
+  width: 60px; height: 60px; flex: none;
+  image-rendering: pixelated;
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 45%, transparent), transparent 70%), #0c1236;
+  border: 3px solid var(--c);
+}
+.ficha h2 {
+  font-family: var(--pixel); font-size: 16px;
+  margin: 0 0 6px; color: var(--c); text-shadow: 3px 3px 0 #000;
+}
+.clase { margin: 0; color: var(--suave); font-size: 14px; }
+.texto { margin: 0; font-size: 16px; flex: 1; }
+.pista { margin: 0; color: var(--suave); font-size: 12px; }
+kbd { font-family: inherit; background: #3a2a5a; border: 1px solid #5a4a8a; padding: 0 5px; margin-right: 2px; }
+@media (pointer: coarse) { .pista .teclas { display: none; } }
+
+.atributos { list-style: none; padding: 0; margin: 0 0 0 auto; display: grid; gap: 3px; flex: none; }
+.atributos li { display: grid; grid-template-columns: auto 110px; align-items: center; gap: 8px; font-size: 13px; justify-items: end; }
+.barra { display: flex; gap: 2px; width: 110px; }
+.barra i { display: block; flex: 1 1 0; min-width: 0; height: 8px; background: #0c1236; border: 2px solid #3a4a90; }
+.barra i.lleno { background: var(--c); border-color: #fff; animation: llenar 0.25s backwards; }
+@keyframes llenar { from { transform: scaleY(0); } }
+
+.boton {
+  display: inline-block;
+  font-family: var(--pixel); font-size: 10px; line-height: 1.3;
+  background: var(--oro); color: #1c1228;
+  text-decoration: none;
+  padding: 10px 12px;
+  border: 3px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+.boton:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
+.boton:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+.boton:focus-visible { outline: 3px dashed #fff; outline-offset: 3px; }
+.boton.secundario { background: var(--panel2); color: #fff; }
+
+/* ---------- pantallas estrechas: el menú baja a una segunda fila ---------- */
+@media (max-width: 900px) {
+  .barra-sup { flex-wrap: wrap; row-gap: 10px; }
+  .menu { order: 3; flex-basis: 100%; margin-left: 0; }
+  .paneles { height: auto; max-height: 52dvh; }
+}
+
+/* ---------- móvil ---------- */
+@media (max-width: 600px) {
+  .marca img { width: 36px; height: 36px; }
+  .ventana { padding: 10px 12px; }
+  .ficha-cabeza { flex-wrap: wrap; gap: 8px 10px; }
+  .retrato { width: 48px; height: 48px; }
+  .ficha h2 { font-size: 14px; }
+  .clase { font-size: 13px; }
+  .texto { font-size: 14px; }
+  .atributos { margin: 0; width: 100%; }
+  .atributos li { grid-template-columns: 1fr 120px; justify-items: start; }
+  .barra { width: 120px; }
+  .boton { font-size: 9px; padding: 8px; }
+  .pista { display: none; }
+  .menu a { font-size: 9px; padding: 7px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
