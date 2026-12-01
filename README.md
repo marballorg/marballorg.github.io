@@ -6,6 +6,15 @@ y el contacto están en el menú de arriba.
 
 Cada ficha tiene su enlace: `marball.org/#lucas`, `#cristina`, `#diego`...
 
+## Hora del día y fechas especiales
+
+El cielo sigue la hora de quien visita (amanecer, día, atardecer y noche
+con luna y estrellas) y hay fechas especiales: nieve en diciembre, gorros
+de Papá Noel, coronas el día de Reyes, calabazas en Halloween, cartel de
+Navidad y de año nuevo, y los cumpleaños (campo `cumple: 'MM-DD'` en
+`FAMILIA`). Todo está en `js/ambiente.js`. Para probarlo:
+`marball.org/?hora=22&fecha=12-24`.
+
 ## Idiomas
 
 Español e inglés. Se elige según el idioma del navegador (español, catalán,
@@ -26,6 +35,7 @@ Para verla sin internet: abre `index.html` en el navegador (o
 | El aspecto de un personaje              | `js/familia.js` (`makeCharacter`, igual que en Lucas Bros.) |
 | Añadir un proyecto al menú              | `js/familia.js` (`PROYECTOS`) |
 | El paisaje del fondo                    | `js/escenario.js` |
+| Hora del día y fechas especiales        | `js/ambiente.js` |
 | Colores y tipografías de la página      | `css/estilo.css` |
 | El logo y el favicon                    | `herramientas/logo.py` → genera `img/logo.svg` y `img/favicon.svg` |
 

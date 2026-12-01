@@ -5,38 +5,6 @@
 (() => {
   const $ = (s) => document.querySelector(s);
 
-  // ---------- sonido (apagado hasta que se active) ----------
-  let sonido = false, actx = null;
-  try { sonido = localStorage.getItem('marball-sonido') === '1'; } catch (e) { /* sin almacenamiento */ }
-  function blip(freqs, dur = 0.06) {
-    if (!sonido) return;
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      let t0 = actx.currentTime;
-      for (const f of freqs) {
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = 'square'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.06, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-        o.connect(g).connect(actx.destination);
-        o.start(t0); o.stop(t0 + dur);
-        t0 += dur;
-      }
-    } catch (e) { /* sin audio */ }
-  }
-  const btnSonido = $('#sonido');
-  function pintarSonido() {
-    btnSonido.textContent = Idioma.ui(sonido ? 'sonidoSi' : 'sonidoNo');
-    btnSonido.setAttribute('aria-label', Idioma.ui(sonido ? 'sonidoOn' : 'sonidoOff'));
-    btnSonido.setAttribute('aria-pressed', sonido);
-  }
-  btnSonido.addEventListener('click', () => {
-    sonido = !sonido;
-    try { localStorage.setItem('marball-sonido', sonido ? '1' : '0'); } catch (e) { /* nada */ }
-    pintarSonido();
-    blip([660, 880, 1320]);
-  });
-  pintarSonido();
-
   // ---------- botones (invisibles) encima de cada personaje ----------
   const grupo = $('#personajes');
   const botones = FAMILIA.map((f, i) => {
@@ -72,13 +40,12 @@
     $('#ficha-texto').textContent = t(f.texto);
   }
 
-  function mostrar(i, conSonido = true) {
+  function mostrar(i) {
     const f = FAMILIA[i];
     history.replaceState(null, '', '#' + f.id);
     botones.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
     rellenar(f);
     dibujarRetrato($('#retrato'), f.sprite);
-    if (conSonido) blip([523, 784]);
   }
 
   // La ficha mide siempre lo mismo: la altura del personaje con más texto
@@ -145,14 +112,12 @@
     btnIdioma.textContent = ui('otroIdioma');
     btnIdioma.lang = lang === 'es' ? 'en' : 'es';
     btnIdioma.setAttribute('aria-label', ui('otroIdiomaAria'));
-    pintarSonido();
   }
   btnIdioma.addEventListener('click', () => {
     Idioma.cambiar(Idioma.actual === 'es' ? 'en' : 'es');
     aplicarIdioma();
-    mostrar(Escenario.elegido, false);
+    mostrar(Escenario.elegido);
     igualarAltura();
-    blip([440, 660]);
   });
   aplicarIdioma();
 
