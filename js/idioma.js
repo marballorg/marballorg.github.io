@@ -21,6 +21,8 @@ const TEXTOS = {
     pista: 'toca a otro personaje',
     deDiez: (v) => `${v} de 10`,
     otroIdioma: 'EN', otroIdiomaAria: 'Switch to English',
+    irAldea: '▶ La aldea', irCiudad: '▶ Ciudad Real',
+    irAldeaAria: 'Ver el paisaje de la aldea', irCiudadAria: 'Ver el paisaje de Ciudad Real',
   },
   en: {
     titulo: 'Marball — The Martín Ballester family',
@@ -34,6 +36,8 @@ const TEXTOS = {
     pista: 'tap another character',
     deDiez: (v) => `${v} out of 10`,
     otroIdioma: 'ES', otroIdiomaAria: 'Cambiar a español',
+    irAldea: '▶ The village', irCiudad: '▶ Ciudad Real',
+    irAldeaAria: 'Show the village landscape', irCiudadAria: 'Show the Ciudad Real landscape',
   },
 };
 

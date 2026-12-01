@@ -9,16 +9,13 @@
 //     enero, gorros de Papá Noel; el 6 de enero, coronas de Reyes,
 //   - 24 y 25 de diciembre: cartel de Navidad; 31 de diciembre y 1 de
 //     enero: cartel de año nuevo con confeti,
-//   - del 25 de octubre al 1 de noviembre: calabazas de Halloween,
-//   - el día del cumpleaños de alguien (campo `cumple: 'MM-DD'` en
-//     FAMILIA): gorro de fiesta, cartel y confeti.
+//   - del 25 de octubre al 1 de noviembre: calabazas de Halloween.
 //
 // Para probarlo sin esperar: ?hora=22 o ?fecha=12-24 (o los dos) en la
 // dirección, por ejemplo marball.org/?hora=21&fecha=12-31
 
 const Ambiente = (() => {
   const params = new URLSearchParams(location.search);
-  const dos = (n) => String(n).padStart(2, '0');
 
   function calcular() {
     const ahora = new Date();
@@ -41,7 +38,6 @@ const Ambiente = (() => {
       calabazas: md >= 1025 && md <= 1101,
       navidad: md === 1224 || md === 1225,
       anioNuevo: md === 1231 || md === 101 ? (md === 1231 ? anio + 1 : anio) : 0,
-      cumple: FAMILIA.findIndex((f) => f.cumple === `${dos(mes)}-${dos(dia)}`),
     };
   }
 
@@ -139,21 +135,10 @@ const Ambiente = (() => {
     ctx.fillStyle = '#e02040'; ctx.fillRect(x0 + Math.floor(ancho / 2), top - 1, 1, 1);
   }
 
-  function gorroFiesta(ctx, cx, top) {
-    const x = Math.round(cx);
-    for (let r = 0; r < 6; r++) {
-      const wr = Math.max(1, 5 - Math.floor(r * 0.8));
-      ctx.fillStyle = r % 2 ? '#ffd030' : '#ff5a9e';
-      ctx.fillRect(x - Math.floor(wr / 2), top - r, wr, 1);
-    }
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 1, top - 8, 2, 2);
-  }
-
   function sombrero(ctx, i, cx, top, alto) {
     // ancho aproximado de la cabeza según el tamaño del muñeco
     const ancho = alto > 20 ? 8 : alto < 14 ? 8 : 10;
-    if (estado.cumple === i) gorroFiesta(ctx, cx, top);
-    else if (estado.coronas) corona(ctx, cx, top, ancho);
+    if (estado.coronas) corona(ctx, cx, top, ancho);
     else if (estado.gorros) gorroNavidad(ctx, cx, top, ancho);
   }
 
@@ -187,10 +172,6 @@ const Ambiente = (() => {
 
   function textoCartel() {
     const en = Idioma.actual === 'en';
-    if (estado.cumple >= 0) {
-      const nombre = FAMILIA[estado.cumple].nombre.toUpperCase();
-      return en ? `HAPPY BIRTHDAY ${nombre}!` : `FELIZ CUMPLE ${nombre}!`;
-    }
     if (estado.anioNuevo) return en ? `HAPPY ${estado.anioNuevo}!` : `FELIZ ${estado.anioNuevo}!`;
     if (estado.navidad) return en ? 'MERRY CHRISTMAS!' : 'FELIZ NAVIDAD!';
     return '';
@@ -202,9 +183,9 @@ const Ambiente = (() => {
   return {
     get estado() { return estado; },
     cielo, colorNube, velo, estrellas, luna, sombrero, calabazas, cartel, textoCartel,
-    // nieve, o confeti si hay algo que celebrar
+    // nieve, o confeti en año nuevo
     caida(ctx, W, H, t, quieto) {
-      if (estado.cumple >= 0 || estado.anioNuevo) particulas(ctx, W, H, t, quieto, CONFETI);
+      if (estado.anioNuevo) particulas(ctx, W, H, t, quieto, CONFETI);
       else if (estado.nieve) particulas(ctx, W, H, t, quieto, NIEVE);
     },
   };

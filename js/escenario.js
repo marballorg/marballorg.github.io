@@ -9,7 +9,7 @@
 
 const Escenario = (() => {
   let ctx, canvas, ficha, botones = [];
-  let principal, capa, ctxCapa;   // el paisaje se pinta en una capa aparte para poder teñirlo
+  let principal, capa, ctxCapa, capaPj, ctxCapaPj;   // el paisaje se pinta en una capa aparte para poder teñirlo
   let techoCabecera = 12;
   let W = 160, H = 120, escala = 4, sueloY = 80;   // en píxeles lógicos
   let astroX = 138, astroY = 24;                   // sol / luna
@@ -18,6 +18,12 @@ const Escenario = (() => {
   // andan a este ritmo, así que el paisaje pasa y los pies no patinan
   const VEL = 0.45;
   let elegido = 0;
+  // lugar: 'ciudad' (Ciudad Real) o 'aldea'. Se recuerda; ?lugar=aldea lo fuerza.
+  let lugar = 'ciudad';
+  try { lugar = localStorage.getItem('marball-lugar') || lugar; } catch (e) { /* nada */ }
+  const pedido = new URLSearchParams(location.search).get('lugar');
+  if (pedido) lugar = pedido;
+  if (!Lugares.NOMBRES.includes(lugar)) lugar = 'ciudad';
   let alSeleccionar = () => {};
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,6 +34,8 @@ const Escenario = (() => {
     principal = canvas.getContext('2d');
     capa = document.createElement('canvas');
     ctxCapa = capa.getContext('2d');
+    capaPj = document.createElement('canvas');
+    ctxCapaPj = capaPj.getContext('2d');
     alSeleccionar = onSel;
     canvas.addEventListener('click', (e) => {
       const x = e.clientX * devicePixelRatio / escala;
@@ -47,8 +55,8 @@ const Escenario = (() => {
     // píxel lógico en píxeles CSS: que quepan ~130 de ancho y ~120 de alto
     const objetivo = Math.min(ch / 120, cw / 130) * dpr;
     escala = Math.max(2, Math.floor(objetivo / 2) * 2);
-    canvas.width = capa.width = Math.ceil(cw * dpr);
-    canvas.height = capa.height = Math.ceil(ch * dpr);
+    canvas.width = capa.width = capaPj.width = Math.ceil(cw * dpr);
+    canvas.height = capa.height = capaPj.height = Math.ceil(ch * dpr);
     const cab = document.querySelector('.barra-sup');
     techoCabecera = cab ? Math.ceil(cab.getBoundingClientRect().bottom * dpr / escala) : 12;
     W = canvas.width / escala;
@@ -89,26 +97,6 @@ const Escenario = (() => {
     ctx.fillRect(Math.round(x - 6 * k), Math.round(y + 2 * k - 1), Math.round(12 * k), 1);
   }
 
-  function colinas(base, alto, frec, vel, col, luz) {
-    const off = t * vel;
-    for (let x = 0; x < W; x++) {
-      const u = (x + off) * frec;
-      const h = Math.round(alto * (0.55 + 0.3 * Math.sin(u) + 0.15 * Math.sin(u * 2.3 + 1)));
-      ctx.fillStyle = col; ctx.fillRect(x, base - h, 1, h + 4);
-      ctx.fillStyle = luz; ctx.fillRect(x, base - h, 1, 1);
-    }
-  }
-
-  function arbol(x, y) {
-    ctx.fillStyle = '#6a3a1c'; ctx.fillRect(x - 1, y - 6, 2, 6);
-    ctx.fillStyle = '#1e7a3a'; pxDisc(ctx, x, y - 10, 5);
-    ctx.fillStyle = '#2e9a4a'; pxDisc(ctx, x - 1, y - 11, 3);
-    if (Ambiente.estado.nieve) {   // nieve encima de la copa
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(x - 3, y - 15, 6, 1); ctx.fillRect(x - 4, y - 14, 3, 1); ctx.fillRect(x + 1, y - 14, 2, 1);
-    }
-  }
-
   function envolver(x, ancho) { return ((x % ancho) + ancho) % ancho; }
 
   // cielo, sol, luna, estrellas y nubes (en el canvas principal)
@@ -140,33 +128,9 @@ const Escenario = (() => {
     }
   }
 
-  // colinas, árboles y suelo (en la capa)
+  // el paisaje del lugar elegido (en la capa)
   function tierra() {
-    colinas(sueloY - 10, 22, 0.045, VEL * 0.15, '#8ccc86', '#a8e0a0');
-    colinas(sueloY - 2, 16, 0.07, VEL * 0.4, '#4aa860', '#68c478');
-    // árboles con paralaje
-    const nA = Math.max(3, Math.round(W / 40));
-    for (let i = 0; i < nA; i++) {
-      const x = envolver(i * (W + 40) / nA + hash2(i, 5) * 20 - t * VEL * 0.7, W + 40) - 20;
-      arbol(Math.round(x), sueloY);
-    }
-    // suelo: hierba (o nieve) + tierra con ladrillos (la ficha tapa la parte de abajo)
-    const nieve = Ambiente.estado.nieve;
-    ctx.fillStyle = nieve ? '#e8f0ff' : '#58c040'; ctx.fillRect(0, sueloY, W, 3);
-    ctx.fillStyle = nieve ? '#ffffff' : '#88e060'; ctx.fillRect(0, sueloY, W, 1);
-    ctx.fillStyle = '#c87838'; ctx.fillRect(0, sueloY + 3, W, H - sueloY);
-    // el suelo se desplaza a la velocidad de los pasos
-    const d = Math.floor(t * VEL);
-    ctx.fillStyle = '#a05828';
-    for (let y = sueloY + 3; y < H; y += 4) {
-      ctx.fillRect(0, y + 3, W, 1);
-      const fase = (((y - sueloY - 3) / 4) % 2) * 4;
-      for (let x = envolver(fase - d, 8); x < W; x += 8) ctx.fillRect(x, y, 1, 3);
-    }
-    ctx.fillStyle = nieve ? '#c8d4f0' : '#3c9a30';
-    for (let x = envolver(-d, 3); x < W; x += 3) {
-      if (hash2(x + d, 7) < 0.5) ctx.fillRect(x, sueloY + 3, 1, 1);
-    }
+    Lugares.dibujar(lugar, ctx, { W, H, sueloY, t, VEL });
   }
 
   // ---------- personajes ----------
@@ -190,7 +154,7 @@ const Escenario = (() => {
     drawSprite(ctx, frame, p.x - w / 2, y, false);
     Ambiente.sombrero(ctx, i, p.x, y, h);
     // la flecha se dibuja al final, por encima del tinte de la noche
-    if (sel) flechaPendiente = [p.x, y - (Ambiente.estado.gorros || Ambiente.estado.cumple === i ? 11 : 5), p.f.color];
+    if (sel) flechaPendiente = [p.x, y - (Ambiente.estado.gorros ? 11 : Ambiente.estado.coronas ? 8 : 5), p.f.color];
   }
   let flechaPendiente = null;
 
@@ -206,6 +170,22 @@ const Escenario = (() => {
   }
 
   // ---------- bucle ----------
+  function pintarCapa(c, dibujar, velo) {
+    ctx = c;
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, W, H);
+    dibujar();
+    if (velo) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-atop';   // sólo donde ya hay dibujo
+      ctx.globalAlpha = velo.alpha;
+      ctx.fillStyle = velo.color;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+  }
+
   function bucle() {
     if (!quieto) t++;
     for (const p of pjs) {
@@ -222,28 +202,21 @@ const Escenario = (() => {
     ctx.setTransform(escala, 0, 0, escala, 0, 0);
     ctx.imageSmoothingEnabled = false;
     cielo();
-    // 2) paisaje y personajes en la capa, y encima el velo de la hora
-    ctx = ctxCapa;
-    ctx.setTransform(escala, 0, 0, escala, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    ctx.clearRect(0, 0, W, H);
-    tierra();
-    Ambiente.calabazas(ctx, W, sueloY, t * VEL);
-    pjs.forEach(personaje);
+    // 2) paisaje en una capa y personajes en otra, cada una con el velo
+    //    de la hora; entre las dos, las luces de ventanas y farolas (así
+    //    brillan de noche pero quedan por detrás de los personajes)
     const velo = Ambiente.velo();
-    if (velo) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'source-atop';   // sólo donde ya hay dibujo
-      ctx.globalAlpha = velo.alpha;
-      ctx.fillStyle = velo.color;
-      ctx.fillRect(0, 0, W, H);
-      ctx.restore();
-    }
-    // 3) se junta todo, y encima nieve/confeti, cartel y flecha
+    pintarCapa(ctxCapa, () => { tierra(); Ambiente.calabazas(ctx, W, sueloY, t * VEL); }, velo);
+    pintarCapa(ctxCapaPj, () => pjs.forEach(personaje), velo);
     ctx = principal;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(capa, 0, 0);
     ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    Lugares.encender(ctx);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(capaPj, 0, 0);
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    // 3) encima de todo: nieve/confeti, cartel y flecha
     Ambiente.caida(ctx, W, sueloY + 3, t, quieto);
     const texto = Ambiente.textoCartel();
     if (texto) Ambiente.cartel(ctx, texto, W / 2, techoCabecera + 6, W > 180 ? 1 : 2);
@@ -251,7 +224,15 @@ const Escenario = (() => {
     requestAnimationFrame(bucle);
   }
 
-  return { iniciar, elegir, get elegido() { return elegido; } };
+  return {
+    iniciar, elegir,
+    get elegido() { return elegido; },
+    get lugar() { return lugar; },
+    set lugar(l) {
+      lugar = l;
+      try { localStorage.setItem('marball-lugar', l); } catch (e) { /* nada */ }
+    },
+  };
 })();
 
 // Retrato de un personaje en un canvas aparte.

@@ -52,26 +52,34 @@
   // (en el idioma y el ancho actuales). Así el suelo no sube y baja.
   const paneles = $('#paneles');
   function igualarAltura() {
-    paneles.style.height = 'auto';
+    paneles.style.minHeight = '0';
     let max = 0;
     for (const f of FAMILIA) {
       rellenar(f);
       max = Math.max(max, paneles.offsetHeight);
     }
-    paneles.style.height = `${max}px`;
+    // min-height: si algo no se midió bien, la ficha crece en vez de cortarse
+    paneles.style.minHeight = `${max}px`;
     rellenar(FAMILIA[Escenario.elegido]);
   }
-  let esperaResize = null;
-  addEventListener('resize', () => {
-    clearTimeout(esperaResize);
-    esperaResize = setTimeout(igualarAltura, 120);
-  });
+  // si cambia el ancho de la ficha (girar el móvil, cambiar la ventana...)
+  // se vuelve a medir
+  let anchoMedido = 0;
+  new ResizeObserver(() => {
+    if (paneles.offsetWidth !== anchoMedido) {
+      anchoMedido = paneles.offsetWidth;
+      igualarAltura();
+    }
+  }).observe(paneles);
   // las tipografías llegan después: al cargar, se vuelve a medir
   if (document.fonts) {
     document.fonts.ready.then(igualarAltura);
     document.fonts.addEventListener('loadingdone', igualarAltura);
+    // pide la tipografía del texto y vuelve a medir cuando haya llegado
+    Promise.all(['16px "Pixelify Sans"', '16px "Press Start 2P"'].map((f) => document.fonts.load(f)))
+      .then(igualarAltura, () => {});
   }
-  addEventListener('load', igualarAltura);
+  addEventListener('load', () => { igualarAltura(); setTimeout(igualarAltura, 1000); });
 
   // ---------- teclado ----------
   document.addEventListener('keydown', (e) => {
@@ -112,7 +120,20 @@
     btnIdioma.textContent = ui('otroIdioma');
     btnIdioma.lang = lang === 'es' ? 'en' : 'es';
     btnIdioma.setAttribute('aria-label', ui('otroIdiomaAria'));
+    pintarLugar();
   }
+  // ---------- lugar: Ciudad Real o la aldea ----------
+  const btnLugar = $('#lugar');
+  function pintarLugar() {
+    const enCiudad = Escenario.lugar !== 'aldea';
+    btnLugar.textContent = Idioma.ui(enCiudad ? 'irAldea' : 'irCiudad');
+    btnLugar.setAttribute('aria-label', Idioma.ui(enCiudad ? 'irAldeaAria' : 'irCiudadAria'));
+  }
+  btnLugar.addEventListener('click', () => {
+    Escenario.lugar = Escenario.lugar === 'aldea' ? 'ciudad' : 'aldea';
+    pintarLugar();
+  });
+
   btnIdioma.addEventListener('click', () => {
     Idioma.cambiar(Idioma.actual === 'es' ? 'en' : 'es');
     aplicarIdioma();

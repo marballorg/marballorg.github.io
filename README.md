@@ -6,13 +6,19 @@ y el contacto están en el menú de arriba.
 
 Cada ficha tiene su enlace: `marball.org/#lucas`, `#cristina`, `#diego`...
 
+## Lugares
+
+Dos paisajes, que se cambian con el botón de arriba y se recuerdan:
+Ciudad Real (casas, farolas y la Puerta de Toledo) y la aldea (viñas,
+olivos y la casa). Están en `js/lugares.js`. Para forzar uno en un
+enlace: `marball.org/?lugar=aldea`.
+
 ## Hora del día y fechas especiales
 
 El cielo sigue la hora de quien visita (amanecer, día, atardecer y noche
 con luna y estrellas) y hay fechas especiales: nieve en diciembre, gorros
 de Papá Noel, coronas el día de Reyes, calabazas en Halloween, cartel de
-Navidad y de año nuevo, y los cumpleaños (campo `cumple: 'MM-DD'` en
-`FAMILIA`). Todo está en `js/ambiente.js`. Para probarlo:
+Navidad y de año nuevo. Todo está en `js/ambiente.js`. Para probarlo:
 `marball.org/?hora=22&fecha=12-24`.
 
 ## Idiomas
@@ -36,6 +42,7 @@ Para verla sin internet: abre `index.html` en el navegador (o
 | Añadir un proyecto al menú              | `js/familia.js` (`PROYECTOS`) |
 | El paisaje del fondo                    | `js/escenario.js` |
 | Hora del día y fechas especiales        | `js/ambiente.js` |
+| Paisajes de Ciudad Real y la aldea      | `js/lugares.js` |
 | Colores y tipografías de la página      | `css/estilo.css` |
 | El logo y el favicon                    | `herramientas/logo.py` → genera `img/logo.svg` y `img/favicon.svg` |
 
